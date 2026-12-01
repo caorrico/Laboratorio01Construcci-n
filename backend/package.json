@@ -6,29 +6,35 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/main.js",
     "start:dev": "ts-node src/main.ts",
-    "test:e2e": "node --test test/*.test.cjs"
+    "test:e2e": "node --test test/*.test.cjs",
+    "test": "jest --runInBand",
+    "test:cov": "jest --runInBand --coverage"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.0",
+    "@nestjs/config": "^4.0.0",
     "@nestjs/core": "^11.1.0",
+    "@nestjs/mapped-types": "^2.1.0",
     "@nestjs/platform-express": "^11.1.0",
     "@nestjs/typeorm": "^11.0.0",
-    "@nestjs/config": "^4.0.0",
-    "@nestjs/mapped-types": "^2.1.0",
-    "typeorm": "^0.3.28",
-    "pg": "^8.16.0",
-    "class-validator": "^0.14.2",
     "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "pg": "^8.16.0",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.2"
+    "rxjs": "^7.8.2",
+    "typeorm": "^0.3.28"
   },
   "devDependencies": {
-    "typescript": "^5.9.0",
-    "ts-node": "^10.9.2",
+    "@nestjs/testing": "^11.2.12",
+    "@types/jest": "^29.5.14",
     "@types/node": "^22.0.0",
-    "prettier": "^3.7.0"
+    "jest": "^29.7.0",
+    "prettier": "^3.7.0",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.0"
   }
 }

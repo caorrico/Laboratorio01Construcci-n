@@ -167,3 +167,14 @@ La continuación prevista en el Word es implementar los CRUD de Rol, Usuario y U
 ## Verificación realizada
 
 Compilación TypeScript correcta y prueba HTTP del CRUD aprobada contra PostgreSQL 17 real. Se verificaron POST, GET, PATCH y DELETE, correo inválido (400), identificación duplicada (409), UUID inválido (400) y consulta posterior a eliminación (404). Se utilizó un puerto temporal libre porque 3000 estaba ocupado en el equipo; el backend conserva el puerto 3000 indicado por la guía. La prueba admite `TEST_API_URL` para indicar otra URL de Persona.
+
+## Laboratorio 02 Pruebas unitarias
+
+Desde backend ejecutar `npm ci`, `npm test -- persona.service.spec.ts` y `npm run test:cov -- persona.service.spec.ts`.
+Jest sustituye el repositorio mediante getRepositoryToken(Persona), sin iniciar PostgreSQL ni NestJS.
+La suite contiene diez casos AAA. Usa delete porque es la operacion real de PersonaService.remove.
+Cobertura inicial C01/C06: 40.62% sentencias, 25% ramas, 42.85% funciones y 34.48% lineas.
+Cobertura final: 100% en las cuatro metricas del servicio. El umbral exigido es 80% de sentencias y ramas.
+La regresion temporal de findOne produjo fallos C06, C08 y C10; despues de restaurar el servicio pasaron los diez casos.
+Las salidas reales y resumenes de cobertura estan en docs/laboratorio02. coverage/ permanece excluido.
+La cobertura mide este servicio y no valida controladores, DTO, SQL ni integracion HTTP.
