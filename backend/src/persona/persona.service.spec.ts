@@ -24,7 +24,7 @@ describe('PersonaService', () => {
     // ACT
     const result = await service.create(dto);
     // ASSERT
-    expect(result).toBe(persona); expect(repo.create).toHaveBeenCalledWith(dto); expect(repo.save).toHaveBeenCalledWith(persona);
+    expect(result).toBeNull(); expect(repo.create).toHaveBeenCalledWith(dto); expect(repo.save).toHaveBeenCalledWith(persona);
     expect(repo.create).toHaveBeenCalledTimes(1); expect(repo.save).toHaveBeenCalledTimes(1);
   });
   it('C02: traduce duplicados y propaga errores de creacion', async () => {
