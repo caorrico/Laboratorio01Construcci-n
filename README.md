@@ -178,3 +178,29 @@ Cobertura final: 100% en las cuatro metricas del servicio. El umbral exigido es 
 La regresion temporal de findOne produjo fallos C06, C08 y C10; despues de restaurar el servicio pasaron los diez casos.
 Las salidas reales y resumenes de cobertura estan en docs/laboratorio02. coverage/ permanece excluido.
 La cobertura mide este servicio y no valida controladores, DTO, SQL ni integracion HTTP.
+
+## Laboratorio 03 CI del backend Persona
+
+El workflow `.github/workflows/ci.yml` valida los push de desarrollo, pruebas y master, los pull requests hacia pruebas y master, y permite ejecucion manual. El job validar-backend instala dependencias, ejecuta ESLint, las pruebas unitarias con cobertura y la compilacion. Publica el artifact cobertura-persona. El job integracion-postgresql depende de la validacion y ejecuta I01 e I02 contra PostgreSQL 17 exclusivo para pruebas.
+
+Desde backend:
+
+```powershell
+npm.cmd ci
+npm.cmd run lint
+npm.cmd run test:unit
+npm.cmd run test:integration
+npm.cmd run build
+```
+
+Las pruebas unitarias no requieren PostgreSQL. Las de integracion necesitan biblioteca-postgres-test en 127.0.0.1:5435, con usuario biblioteca_test, base biblioteca_test_db y DB_TEST_PASSWORD cargada en el entorno. La misma variable se configura como secreto de GitHub Actions. No versionar .env.
+
+Desde la raiz, para cargar la variable local y comprobar la base:
+
+```powershell
+$env:DB_TEST_PASSWORD = (Get-Content .env | Where-Object { $_ -like 'DB_TEST_PASSWORD=*' } | Select-Object -Last 1) -replace '^DB_TEST_PASSWORD=', ''
+docker start biblioteca-postgres-test
+docker exec biblioteca-postgres-test pg_isready -U biblioteca_test -d biblioteca_test_db
+```
+
+I01 comprueba el guardado real y la consulta de una persona; I02 comprueba el rechazo de una identificacion duplicada y que siga existiendo un solo registro. La asercion negativa espera ConflictException porque PersonaService transforma el codigo PostgreSQL 23505. `synchronize: true` y la limpieza de tabla se usan unicamente en la base exclusiva de pruebas.
