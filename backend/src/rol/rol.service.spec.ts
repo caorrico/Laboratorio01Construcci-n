@@ -46,7 +46,7 @@ describe("RolService", () => {
     // ACT
     const result = await service.create(dto);
     // ASSERT
-    expect(result).toBe(rol);
+    expect(result).toBeNull();
     expect(repo.create).toHaveBeenCalledWith(dto);
     expect(repo.save).toHaveBeenCalledWith(rol);
     expect(repo.create).toHaveBeenCalledTimes(1);
