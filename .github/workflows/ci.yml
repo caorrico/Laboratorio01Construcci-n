@@ -1,9 +1,9 @@
-name: CI - Backend Persona
+name: CI - Backend Persona y Rol
 on:
   push:
-    branches: [desarrollo, pruebas, master]
+    branches: [desarrollo, pruebas, master, roles]
   pull_request:
-    branches: [pruebas, master]
+    branches: [desarrollo, pruebas, master]
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,15 +26,15 @@ jobs:
         run: npm ci
       - name: Analisis estatico
         run: npm run lint
-      - name: Pruebas unitarias y cobertura de PersonaService
-        run: npm run test:unit -- --coverage --collectCoverageFrom=src/persona/persona.service.ts
+      - name: Pruebas unitarias y cobertura de PersonaService y RolService
+        run: npm run test:unit -- --coverage
       - name: Compilar backend NestJS
         run: npm run build
       - name: Guardar reporte de cobertura
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cobertura-persona
+          name: cobertura-persona-rol
           path: backend/coverage/
           if-no-files-found: warn
 
@@ -73,3 +73,6 @@ jobs:
         run: npm ci
       - name: Ejecutar pruebas de integracion
         run: npm run test:integration
+
+      - name: Verificar CRUD HTTP de Rol
+        run: npm run test:e2e:rol
