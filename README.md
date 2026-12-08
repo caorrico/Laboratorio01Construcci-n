@@ -204,3 +204,19 @@ docker exec biblioteca-postgres-test pg_isready -U biblioteca_test -d biblioteca
 ```
 
 I01 comprueba el guardado real y la consulta de una persona; I02 comprueba el rechazo de una identificacion duplicada y que siga existiendo un solo registro. La asercion negativa espera ConflictException porque PersonaService transforma el codigo PostgreSQL 23505. `synchronize: true` y la limpieza de tabla se usan unicamente en la base exclusiva de pruebas.
+
+## Modulo Rol
+
+El recurso `/rol` expone POST y GET, y GET/PATCH/DELETE `/rol/:id`. Mapea la tabla rol existente (id_rol, nombre unico de hasta 50 caracteres, descripcion opcional de hasta 255 y estado). Se reutiliza el esquema de database/01_schema.sql; no se modifica la base principal desde las pruebas.
+
+Desde backend:
+
+```powershell
+npm.cmd run lint
+npm.cmd run test:unit -- --coverage
+npm.cmd run build
+npm.cmd run test:integration
+npm.cmd run test:e2e:rol
+```
+
+Los dos ultimos comandos usan PostgreSQL de pruebas y DB_TEST_PASSWORD, cargada desde el .env de la raiz. La matriz R01-R10 y la comparacion de cobertura estan en docs/roles/pruebas.md. El workflow ci.yml valida Persona y Rol en los dos jobs y publica cobertura-persona-rol. La rama roles tambien dispara Actions, y sus pull requests hacia desarrollo ejecutan la misma validacion.
