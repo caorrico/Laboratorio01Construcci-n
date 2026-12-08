@@ -74,5 +74,7 @@ jobs:
       - name: Ejecutar pruebas de integracion
         run: npm run test:integration
 
+      - name: Compilar backend para pruebas HTTP
+        run: npm run build
       - name: Verificar CRUD HTTP de Rol
         run: npm run test:e2e:rol
