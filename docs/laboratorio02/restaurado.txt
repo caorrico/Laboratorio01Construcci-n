@@ -1,0 +1,22 @@
+
+> backend@0.0.1 test
+> jest --runInBand persona.service.spec.ts
+
+PASS src/persona/persona.service.spec.ts (12.571 s)
+  PersonaService
+    √ C01: crea y guarda una persona (22 ms)
+    √ C02: traduce duplicados y propaga errores de creacion (20 ms)
+    √ C03: lista personas y admite una lista vacia (4 ms)
+    √ C04: propaga el error de consulta (4 ms)
+    √ C05: encuentra una persona por UUID (4 ms)
+    √ C06: rechaza un ID que no existe (3 ms)
+    √ C07: actualiza conservando los campos no enviados (2 ms)
+    √ C08: no guarda un ID inexistente y traduce errores al actualizar (4 ms)
+    √ C09: elimina una persona existente (2 ms)
+    √ C10: no elimina un ID inexistente y traduce la referencia a usuario (4 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        12.978 s, estimated 15 s
+Ran all test suites matching /persona.service.spec.ts/i.

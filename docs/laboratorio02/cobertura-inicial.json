@@ -1,0 +1,3 @@
+{"total": {"lines":{"total":29,"covered":10,"skipped":0,"pct":34.48},"statements":{"total":32,"covered":13,"skipped":0,"pct":40.62},"functions":{"total":7,"covered":3,"skipped":0,"pct":42.85},"branches":{"total":4,"covered":1,"skipped":0,"pct":25},"branchesTrue":{"total":0,"covered":0,"skipped":0,"pct":"Unknown"}}
+,"C:\\Users\\camil\\Documents\\Codex\\2026-11-24\\nec\\work\\repo\\backend\\src\\persona\\persona.service.ts": {"lines":{"total":29,"covered":10,"skipped":0,"pct":34.48},"functions":{"total":7,"covered":3,"skipped":0,"pct":42.85},"statements":{"total":32,"covered":13,"skipped":0,"pct":40.62},"branches":{"total":4,"covered":1,"skipped":0,"pct":25}}
+}

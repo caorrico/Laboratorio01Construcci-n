@@ -1,0 +1,28 @@
+
+> backend@0.0.1 test:cov
+> jest --runInBand --coverage persona.service.spec.ts --testNamePattern=C01:|C06: --coverageThreshold={}
+
+PASS src/persona/persona.service.spec.ts (19.109 s)
+  PersonaService
+    √ C01: crea y guarda una persona (27 ms)
+    √ C06: rechaza un ID que no existe (21 ms)
+    ○ skipped C02: traduce duplicados y propaga errores de creacion
+    ○ skipped C03: lista personas y admite una lista vacia
+    ○ skipped C04: propaga el error de consulta
+    ○ skipped C05: encuentra una persona por UUID
+    ○ skipped C07: actualiza conservando los campos no enviados
+    ○ skipped C08: no guarda un ID inexistente y traduce errores al actualizar
+    ○ skipped C09: elimina una persona existente
+    ○ skipped C10: no elimina un ID inexistente y traduce la referencia a usuario
+
+--------------------|---------|----------|---------|---------|-------------------
+File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+--------------------|---------|----------|---------|---------|-------------------
+All files           |   40.62 |       25 |   42.85 |   34.48 |                   
+ persona.service.ts |   40.62 |       25 |   42.85 |   34.48 | 17-24,30-34,39-55 
+--------------------|---------|----------|---------|---------|-------------------
+Test Suites: 1 passed, 1 total
+Tests:       8 skipped, 2 passed, 10 total
+Snapshots:   0 total
+Time:        19.87 s
+Ran all test suites matching /persona.service.spec.ts/i with tests matching "C01:|C06:".
