@@ -1,5 +1,9 @@
+import { AuthGuard } from "@nestjs/passport";
+import { Roles } from "../auth/roles.decorator";
+import { RolesGuard } from "../auth/roles.guard";
 import {
   Controller,
+  UseGuards,
   Get,
   Post,
   Patch,
@@ -11,6 +15,8 @@ import {
 import { RolService } from "./rol.service";
 import { CreateRolDto } from "./dto/create-rol.dto";
 import { UpdateRolDto } from "./dto/update-rol.dto";
+@UseGuards(AuthGuard("jwt"), RolesGuard)
+@Roles("ADMINISTRADOR")
 @Controller("rol")
 export class RolController {
   constructor(private readonly rolService: RolService) {}

@@ -220,3 +220,18 @@ npm.cmd run test:e2e:rol
 ```
 
 Los dos ultimos comandos usan PostgreSQL de pruebas y DB_TEST_PASSWORD, cargada desde el .env de la raiz. La matriz R01-R10 y la comparacion de cobertura estan en docs/roles/pruebas.md. El workflow ci.yml valida Persona y Rol en los dos jobs y publica cobertura-persona-rol. La rama roles tambien dispara Actions, y sus pull requests hacia desarrollo ejecutan la misma validacion.
+
+## Laboratorio 04: identidad y JWT
+
+El registro crea Persona, Usuario, UsuarioRol (LECTOR) y la verificacion en una transaccion. Mailpit recibe el codigo de seis digitos; se guarda su HMAC-SHA256, con vencimiento de diez minutos y cinco intentos. El login exige cuenta activa y correo verificado, valida bcrypt y emite un JWT de quince minutos. Persona y Rol requieren ADMINISTRADOR; los roles activos se consultan en la base en cada solicitud.
+
+Con el kit ubicado en la raiz del repositorio, desde esa raiz:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\lab04-kit\preparar-db.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\lab04-kit\probar.ps1 -PuertoBD 5434
+```
+
+PostgreSQL utiliza 5434, la API 3000 y Mailpit http://localhost:8025 (SMTP 1025). Las pruebas de Lab 04 usan exclusivamente biblioteca_test. JWT_SECRET y OTP_PEPPER se configuran en el .env local ignorado por Git. El instalador se ejecuta solo antes de completar la plantilla; no debe sobrescribir la implementacion terminada.
+
+Las seis pruebas unitarias del generador y trece pruebas HTTP verifican registro, rollback, verificacion, login, firma y expiracion del JWT, cuentas inactivas y autorizacion con roles vigentes. El job integrar-auth reproduce las pruebas de Lab 04 con PostgreSQL en GitHub Actions.
