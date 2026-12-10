@@ -1,0 +1,8 @@
+# Complemento: no modifica el servicio PostgreSQL del Laboratorio 01.
+services:
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:8025:8025' # interfaz de correos
+      - '127.0.0.1:1025:1025' # SMTP desde NestJS ejecutado en Windows

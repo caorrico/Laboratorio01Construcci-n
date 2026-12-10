@@ -1,7 +1,7 @@
-name: CI - Backend Persona y Rol
+name: CI - Backend Identidad Persona y Rol
 on:
   push:
-    branches: [desarrollo, pruebas, master, roles]
+    branches: [desarrollo, pruebas, master, roles, lab04-identidad-jwt]
   pull_request:
     branches: [desarrollo, pruebas, master]
   workflow_dispatch:
@@ -78,3 +78,56 @@ jobs:
         run: npm run build
       - name: Verificar CRUD HTTP de Rol
         run: npm run test:e2e:rol
+
+  integrar-auth:
+    name: Integración HTTP con PostgreSQL (Lab 04)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: biblioteca
+          POSTGRES_PASSWORD: ci_solo_pruebas_2026
+          POSTGRES_DB: biblioteca_test
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd "pg_isready -U biblioteca -d biblioteca_test"
+          --health-interval 10s --health-timeout 5s --health-retries 10
+    env:
+      POSTGRES_PASSWORD: ci_solo_pruebas_2026
+      JWT_SECRET: solo_ci_clave_jwt_de_prueba_larga_y_no_secreta_2026
+      OTP_PEPPER: solo_ci_pepper_de_prueba_largo_y_no_secreto_2026
+      DB_HOST: 127.0.0.1
+      DB_PORT: '5434'
+      DB_USER: biblioteca
+      DB_NAME: biblioteca_test
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v6
+      - name: Configurar Node 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Instalar dependencias exactas
+        run: npm ci
+      - name: Preparar base exclusiva de pruebas
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq postgresql-client
+          fi
+          export PGPASSWORD="$POSTGRES_PASSWORD"
+          # pg_dump 17 puede incluir \restrict, no reconocido por clientes psql antiguos.
+          sed -e '/^\\restrict /d' -e '/^\\unrestrict /d' ../database/01_schema.sql > /tmp/lab04_schema.sql
+          psql -h 127.0.0.1 -p 5434 -U biblioteca -d biblioteca_test -v ON_ERROR_STOP=1 -f /tmp/lab04_schema.sql
+          psql -h 127.0.0.1 -p 5434 -U biblioteca -d biblioteca_test -v ON_ERROR_STOP=1 -f ../database/02_auth.sql
+      - name: Unitarias del generador de códigos
+        run: npm test -- codigo.service.spec.ts --runInBand
+      - name: Integración real y HTTP (Supertest)
+        run: npm run test:e2e:lab04

@@ -4,6 +4,8 @@ require("reflect-metadata");
 const { Test } = require("@nestjs/testing");
 const { TypeOrmModule } = require("@nestjs/typeorm");
 const { ValidationPipe } = require("@nestjs/common");
+const { AuthGuard } = require("@nestjs/passport");
+const { RolesGuard } = require("../dist/auth/roles.guard.js");
 const { RolModule } = require("../dist/rol/rol.module.js");
 const { Rol } = require("../dist/rol/entities/rol.entity.js");
 
@@ -24,7 +26,12 @@ test("CRUD HTTP de Rol con PostgreSQL de pruebas", async () => {
       }),
       RolModule,
     ],
-  }).compile();
+  })
+    .overrideGuard(AuthGuard("jwt"))
+    .useValue({ canActivate: () => true })
+    .overrideGuard(RolesGuard)
+    .useValue({ canActivate: () => true })
+    .compile();
   const app = module.createNestApplication();
   app.useGlobalPipes(
     new ValidationPipe({
