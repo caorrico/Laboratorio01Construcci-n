@@ -23,7 +23,7 @@ jobs:
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - name: Instalar dependencias
-        run: npm ci
+        run: npm ci --ignore-scripts
       - name: Analisis estatico
         run: npm run lint
       - name: Pruebas unitarias y cobertura de PersonaService y RolService
@@ -70,7 +70,7 @@ jobs:
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - name: Instalar dependencias
-        run: npm ci
+        run: npm ci --ignore-scripts
       - name: Ejecutar pruebas de integracion
         run: npm run test:integration
 
@@ -115,7 +115,7 @@ jobs:
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - name: Instalar dependencias exactas
-        run: npm ci
+        run: npm ci --ignore-scripts
       - name: Preparar base exclusiva de pruebas
         run: |
           if ! command -v psql >/dev/null 2>&1; then

@@ -13,7 +13,7 @@ describe("Lab04: integración + HTTP + PostgreSQL de pruebas", () => {
   const sufijo = randomUUID().slice(0, 8);
   const username = `lab_${sufijo}`;
   const identificacion = `L04-${sufijo}`;
-  const password = "ClaveSegura2026!";
+  const password = randomUUID();
   const datos = {
     nombres: "Ana",
     apellidos: "Prueba",
@@ -35,8 +35,9 @@ describe("Lab04: integración + HTTP + PostgreSQL de pruebas", () => {
     const module = await Test.createTestingModule({ imports: [AppModule] })
       .overrideProvider(MailService)
       .useValue({
-        enviarCodigo: async (_correo: string, codigo: string) => {
+        enviarCodigo: (_correo: string, codigo: string) => {
           codigoRecibido = codigo;
+          return Promise.resolve();
         },
       })
       .compile();
@@ -137,7 +138,7 @@ describe("Lab04: integración + HTTP + PostgreSQL de pruebas", () => {
   it("I06 credenciales válidas reciben JWT; inválidas HTTP 401", async () => {
     await request(app.getHttpServer())
       .post("/auth/login")
-      .send({ username, password: "Incorrecta2026" })
+      .send({ username, password: randomUUID() })
       .expect(401);
     const res = await request(app.getHttpServer())
       .post("/auth/login")
@@ -196,12 +197,14 @@ describe("Lab04: integración + HTTP + PostgreSQL de pruebas", () => {
       { sub: filas[0].id_usuario },
       { expiresIn: -1 },
     );
-    for (const token of [firmadoPorOtro, vencido, "no-es-jwt"]) {
-      await request(app.getHttpServer())
-        .get("/auth/perfil")
-        .set("Authorization", `Bearer ${token}`)
-        .expect(401);
-    }
+    await Promise.all(
+      [firmadoPorOtro, vencido, "no-es-jwt"].map((token) =>
+        request(app.getHttpServer())
+          .get("/auth/perfil")
+          .set("Authorization", `Bearer ${token}`)
+          .expect(401),
+      ),
+    );
   });
 
   it("I10 desactivar la cuenta invalida el acceso con el JWT existente", async () => {
